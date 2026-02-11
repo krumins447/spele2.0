@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Atmiņas spēle</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #laukums {
+            width: 320px;
+            margin: auto;
+        }
+
+        .karte {
+            width: 70px;
+            height: 70px;
+            background: gray;
+            display: inline-block;
+            margin: 5px;
+            font-size: 30px;
+            line-height: 70px;
+            cursor: pointer;
+            color: gray;
+        }
+
+        .atverta {
+            background: lightblue;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Atmiņas spēle</h1>
+
+<div id="laukums"></div>
+
+<script>
+    let simboli = ["A","A","B","B","C","C","D","D"];
+    simboli.sort(() => 0.5 - Math.random());
+
+    let laukums = document.getElementById("laukums");
+    let pirma = null;
+    let otra = null;
+
+    for (let i = 0; i < simboli.length; i++) {
+        let karte = document.createElement("div");
+        karte.className = "karte";
+        karte.innerHTML = simboli[i];
+
+        karte.onclick = function() {
+
+            if (karte.classList.contains("atverta") || otra) return;
+
+            karte.classList.add("atverta");
+
+            if (!pirma) {
+                pirma = karte;
+            } else {
+                otra = karte;
+
+                if (pirma.innerHTML == otra.innerHTML) {
+                    pirma = null;
+                    otra = null;
+                } else {
+                    setTimeout(function() {
+                        pirma.classList.remove("atverta");
+                        otra.classList.remove("atverta");
+                        pirma = null;
+                        otra = null;
+                    }, 1000);
+                }
+            }
+        };
+
+        laukums.appendChild(karte);
+    }
+</script>
+
+</body>
+</html>
